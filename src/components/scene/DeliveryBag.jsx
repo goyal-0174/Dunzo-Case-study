@@ -310,7 +310,7 @@ function createReceiptTexture() {
   return canvas;
 }
 
-export default function DeliveryBag() {
+export default function DeliveryBag({ reducedMotion = false }) {
   const bagRef = useRef();
 
   const { frontTexture, gussetTexture, receiptTexture, frontCordGeo, backCordGeo } = useMemo(() => {
@@ -378,13 +378,17 @@ export default function DeliveryBag() {
   }, [frontTexture, gussetTexture]);
 
   useFrame(({ clock }) => {
-    if (bagRef.current) {
+    if (bagRef.current && !reducedMotion) {
       bagRef.current.rotation.y = Math.sin(clock.elapsedTime * 0.4) * 0.15;
     }
   });
 
   return (
-    <Float speed={1.55} rotationIntensity={0.08} floatIntensity={0.22}>
+    <Float
+      speed={reducedMotion ? 0 : 1.55}
+      rotationIntensity={reducedMotion ? 0 : 0.08}
+      floatIntensity={reducedMotion ? 0 : 0.22}
+    >
       <group ref={bagRef} position={[0, 1.5, 0]}>
         {/* Front Printed Paper Face */}
         <mesh position={[0, 0, 0.265]} castShadow receiveShadow>

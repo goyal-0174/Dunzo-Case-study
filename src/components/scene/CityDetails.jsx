@@ -60,12 +60,12 @@ function pointOnRoundedSquare(halfSize, radius, progress) {
   return { x: lx, z: lz };
 }
 
-function MiniatureTree({ position, scale = 1, variant = 'emerald', phase = 0 }) {
+function MiniatureTree({ position, scale = 1, variant = 'emerald', phase = 0, reducedMotion = false }) {
   const canopyRef = useRef();
   const [primary, highlight] = FOLIAGE_COLORS[variant] || FOLIAGE_COLORS.emerald;
 
   useFrame(({ clock }) => {
-    if (canopyRef.current) {
+    if (canopyRef.current && !reducedMotion) {
       const t = clock.elapsedTime;
       canopyRef.current.rotation.z = Math.sin(t * 0.9 + phase) * 0.035;
       canopyRef.current.rotation.x = Math.cos(t * 0.7 + phase) * 0.025;
@@ -254,12 +254,16 @@ function CompactCarMesh({ color }) {
   );
 }
 
-function AnimatedVehicle({ vehicle }) {
+function AnimatedVehicle({ vehicle, activity = 1, reducedMotion = false }) {
   const ref = useRef();
+  const progressRef = useRef(vehicle.offset);
 
-  useFrame(({ clock }) => {
+  useFrame(({ delta }) => {
     if (!ref.current) return;
-    const t = clock.elapsedTime * vehicle.speed * 0.25 * vehicle.direction + vehicle.offset;
+    if (!reducedMotion) {
+      progressRef.current += Math.min(delta, 0.05) * vehicle.speed * 0.25 * vehicle.direction * activity;
+    }
+    const t = progressRef.current;
     const curr = pointOnRoundedSquare(vehicle.halfSize, vehicle.radius, t);
     const next = pointOnRoundedSquare(
       vehicle.halfSize,
@@ -280,7 +284,11 @@ function AnimatedVehicle({ vehicle }) {
   );
 }
 
-export default function CityDetails() {
+export default function CityDetails({ activeChapter = 1, storyMode = 'actual', reducedMotion = false }) {
+  const storyProgress = Math.min(4, Math.max(0, activeChapter - 1));
+  const chapterActivity = [1, 0.84, 0.68, 0.48, 0.08];
+  const activity = storyMode === 'actual' ? chapterActivity[storyProgress] : 1;
+
   return (
     <group>
       {TREES.map((tree, idx) => (
@@ -290,6 +298,7 @@ export default function CityDetails() {
           scale={tree.scale}
           variant={tree.variant}
           phase={tree.phase}
+          reducedMotion={reducedMotion}
         />
       ))}
 
@@ -298,7 +307,7 @@ export default function CityDetails() {
       ))}
 
       {VEHICLES.map((vehicle) => (
-        <AnimatedVehicle key={vehicle.id} vehicle={vehicle} />
+        <AnimatedVehicle key={vehicle.id} vehicle={vehicle} activity={activity} reducedMotion={reducedMotion} />
       ))}
     </group>
   );
