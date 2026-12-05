@@ -101,7 +101,7 @@ function resetCardTilt(event) {
 }
 
 function highlightEvidence(text) {
-  const pattern = /(5,000|20–45 minutes|10-minute|US\$200 million|US\$240 million|25\.8%|US\$2 billion|75%|US\$665 million|June 2021|January 2022|April 2023|FY22|FY23|~₹230|>₹176 crore|₹11\.4 crore|over 300|January 2025|June 2022|Dunzo Daily|Reliance Retail)/g;
+  const pattern = /(5,000|2015|20–45 minutes|10-minute|US\$200 million|US\$240 million|25\.8%|US\$2 billion|75%|US\$665 million|June 2021|January 2022|April 2023|FY22|FY23|₹54\.3cr|₹226\.6cr|₹531\.7cr|₹2,054\.4cr|₹464cr|₹1,801\.8cr|~₹230|>₹176cr|₹11\.4 crore|over 300|January 2025|June 2022|Dunzo Daily|Reliance Retail)/g;
   return text.split(pattern).map((part, index) => (
     index % 2 === 1 ? <strong className="fact-emphasis" key={`${part}-${index}`}>{part}</strong> : part
   ));
@@ -250,16 +250,18 @@ export default function StoryChapter({
               <div className="chapter-details-header">
                 <div>
                   <p className={isAlternative ? 'chapter-eyebrow is-counterfactual' : 'chapter-eyebrow'}>{content.eyebrow}</p>
-                  <h2>{content.headline}</h2>
+                  <h2>{content.question || chapter.title}</h2>
                 </div>
                 <span className="chapter-details-mark" aria-hidden="true">{chapter.number}<i>/05</i></span>
               </div>
 
-              <p className="chapter-narrative">{content.narrative}</p>
-              {content.editorialNote && <p className="chapter-editorial-note"><strong>{content.editorialNoteTitle}</strong><span>{content.editorialNote}</span></p>}
+              <section className={`central-idea${isAlternative ? ' is-counterfactual' : ''}`} aria-label={content.centralIdeaLabel || 'Central idea'}>
+                <span className="central-idea-label">{content.centralIdeaLabel || 'THE CENTRAL IDEA'}</span>
+                <p>{content.centralIdea}</p>
+              </section>
 
               {content.facts.length > 0 && (
-                <div className="fact-block">
+                <div className={`fact-block fact-block--${chapter.id}`}>
                   <ul>
                     {content.facts.map((fact, index) => (
                       <li key={`${chapter.id}-fact-${index}`}>
@@ -277,13 +279,7 @@ export default function StoryChapter({
                 />
               )}
 
-              <div className="chapter-scene-cue">
-                <span className="micro-label">CITY CUE · {chapter.number}</span>
-                <p>{content.visualCue}</p>
-                <span className="cue-line" aria-hidden="true" />
-              </div>
-
-              {!isAlternative && (
+              {!isAlternative && content.analysis && (
                 <div className="analysis-block">
                   <p className="micro-label">ANALYSIS · NOT A REPORTED FACT</p>
                   <h3 className="analysis-heading">{content.analysisHeading}</h3>
@@ -303,7 +299,6 @@ export default function StoryChapter({
               )}
 
               <div className="chapter-footer">
-                <p className="takeaway"><span>TAKEAWAY</span>{content.takeaway}</p>
                 <div className="chapter-footer-actions">
                   {content.sources.length > 0 ? (
                     <button className="evidence-button" type="button" onClick={() => onOpenSources(content.sources, chapter.title)}>
