@@ -1,3 +1,105 @@
+function ChapterArtwork({ chapterId }) {
+  const common = (
+    <>
+      <path className="art-route art-route-back" d="M15 87 C47 82 40 29 76 39 S108 98 151 48" />
+      <circle className="art-node art-node-a" cx="76" cy="39" r="4" />
+      <circle className="art-node art-node-b" cx="151" cy="48" r="4" />
+    </>
+  );
+
+  const illustrations = {
+    'core-proposition': (
+      <>
+        <path className="art-route" d="M30 73 C55 73 51 44 77 44 M77 44 C99 44 103 27 127 27 M77 44 C98 44 105 62 131 62 M77 44 C99 48 104 88 127 88" />
+        <circle className="art-hub" cx="77" cy="44" r="10" />
+        <rect className="art-building" x="18" y="61" width="29" height="31" rx="3" />
+        <path className="art-window" d="M24 69h5v5h-5zm11 0h5v5h-5zm-11 10h5v5h-5zm11 0h5v5h-5z" />
+        <rect className="art-building art-building-soft" x="119" y="14" width="24" height="26" rx="3" />
+        <rect className="art-building art-building-soft" x="124" y="49" width="24" height="26" rx="3" />
+        <path className="art-window" d="M125 21h4v5h-4zm9 0h4v5h-4zm-9 35h4v5h-4zm9 0h4v5h-4z" />
+        <circle className="art-dot" cx="128" cy="90" r="8" />
+        <path className="art-mark" d="M124 90h8m-4-4v8" />
+      </>
+    ),
+    'market-shift': (
+      <>
+        <path className="art-gridline" d="M14 92h145M35 91V67m34 24V49m34 42V33m34 58V17" />
+        <rect className="art-building art-building-soft" x="23" y="55" width="22" height="37" rx="3" />
+        <rect className="art-building" x="57" y="39" width="24" height="53" rx="3" />
+        <rect className="art-building art-building-soft" x="92" y="23" width="26" height="69" rx="3" />
+        <rect className="art-building" x="128" y="9" width="23" height="83" rx="3" />
+        <path className="art-window" d="M29 62h4v5h-4zm8 0h4v5h-4zm27-14h4v5h-4zm9 0h4v5h-4zm-9 11h4v5h-4zm9 0h4v5h-4zm-9 11h4v5h-4zm9 0h4v5h-4zM99 30h4v5h-4zm10 0h4v5h-4zm-10 12h4v5h-4zm10 0h4v5h-4z" />
+        <path className="art-route" d="M20 43 C43 21 57 72 81 53 S115 16 149 37" />
+        <circle className="art-dot" cx="21" cy="43" r="4" />
+        <circle className="art-dot" cx="149" cy="37" r="4" />
+      </>
+    ),
+    'strategic-choices': (
+      <>
+        <path className="art-route" d="M80 28v17M80 46H35v16m45-16h45v16M35 78h90" />
+        <rect className="art-store" x="60" y="13" width="40" height="31" rx="4" />
+        <path className="art-store-mark" d="M67 22h26v4H67zm0 9h7v8h-7zm12 0h7v8h-7zm12 0h3v8h-3z" />
+        <rect className="art-nodebox" x="19" y="61" width="32" height="28" rx="4" />
+        <path className="art-box-mark" d="M19 70h32m-16-9v28m-16-19 16 9 16-9" />
+        <rect className="art-nodebox art-nodebox-alt" x="109" y="61" width="32" height="28" rx="4" />
+        <path className="art-route art-route-fine" d="M109 72h32m-16-11v28m-16-19 16 9 16-9" />
+        <circle className="art-dot" cx="80" cy="46" r="4" />
+      </>
+    ),
+    'operating-economics': (
+      <>
+        <path className="art-gridline" d="M19 87h125M27 27v60m38-60v60m38-60v60m38-60v60" />
+        <rect className="art-bar art-bar-short" x="34" y="66" width="20" height="21" rx="3" />
+        <rect className="art-bar art-bar-tall" x="57" y="39" width="20" height="48" rx="3" />
+        <rect className="art-bar art-bar-mid" x="92" y="48" width="20" height="39" rx="3" />
+        <rect className="art-bar art-bar-tall" x="115" y="20" width="20" height="67" rx="3" />
+        <path className="art-route" d="M34 59 66 34 101 42 125 14" />
+        <circle className="art-dot" cx="125" cy="14" r="4" />
+      </>
+    ),
+    'business-outcome': (
+      <>
+        <path className="art-gridline" d="M13 91h139M26 89V68m25 21V53m26 36V43m27 46V61m27 28V34" />
+        <rect className="art-building art-building-soft" x="18" y="63" width="17" height="27" rx="2" />
+        <rect className="art-building" x="45" y="48" width="18" height="42" rx="2" />
+        <rect className="art-building art-building-soft" x="72" y="38" width="18" height="52" rx="2" />
+        <rect className="art-building" x="99" y="56" width="18" height="34" rx="2" />
+        <rect className="art-building art-building-soft" x="126" y="29" width="18" height="61" rx="2" />
+        <path className="art-window" d="M23 69h3v4h-3zm7 0h3v4h-3zm20-14h3v4h-3zm7 0h3v4h-3zm-7 9h3v4h-3zm34-20h3v4h-3zm7 0h3v4h-3zm-7 9h3v4h-3zm35 14h3v4h-3zm34-32h3v4h-3zm7 0h3v4h-3z" />
+        <path className="art-route art-route-fade" d="M19 42 C49 34 53 77 81 62 S116 40 149 52" />
+        <circle className="art-dot art-dot-muted" cx="149" cy="52" r="4" />
+      </>
+    ),
+  };
+
+  return (
+    <svg className="chapter-art-svg" viewBox="0 0 168 108" fill="none" aria-hidden="true" focusable="false">
+      <path className="art-ground" d="M10 94H158" />
+      {illustrations[chapterId] || common}
+    </svg>
+  );
+}
+
+function updateCardTilt(event) {
+  if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const card = event.currentTarget;
+  const bounds = card.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width;
+  const y = (event.clientY - bounds.top) / bounds.height;
+  card.style.setProperty('--card-tilt-x', `${(0.5 - y) * 3.2}deg`);
+  card.style.setProperty('--card-tilt-y', `${(x - 0.5) * 4.2}deg`);
+  card.style.setProperty('--card-light-x', `${x * 100}%`);
+  card.style.setProperty('--card-light-y', `${y * 100}%`);
+}
+
+function resetCardTilt(event) {
+  const card = event.currentTarget;
+  card.style.setProperty('--card-tilt-x', '0deg');
+  card.style.setProperty('--card-tilt-y', '0deg');
+  card.style.setProperty('--card-light-x', '50%');
+  card.style.setProperty('--card-light-y', '50%');
+}
+
 function EconomicsChart({ economics, selectedMetric, onMetricChange }) {
   const metric = economics.metrics[selectedMetric] || economics.metrics.loss;
   const maxValue = Math.max(...metric.values);
@@ -27,7 +129,7 @@ function EconomicsChart({ economics, selectedMetric, onMetricChange }) {
         ))}
       </div>
 
-      <div className="chart-rows" role="img" aria-label={`${metric.label}: ${economics.periods[0]} ${metric.display[0]}, ${economics.periods[1]} ${metric.display[1]}`}>
+      <div className={`chart-rows chart-metric-${selectedMetric}`} role="img" aria-label={`${metric.label}: ${economics.periods[0]} ${metric.display[0]}, ${economics.periods[1]} ${metric.display[1]}`}>
         {metric.values.map((value, index) => (
           <div className="chart-row" key={economics.periods[index]}>
             <div className="chart-row-label">
@@ -35,7 +137,7 @@ function EconomicsChart({ economics, selectedMetric, onMetricChange }) {
               <strong>{metric.display[index]}</strong>
             </div>
             <div className="chart-track" aria-hidden="true">
-              <span className={`chart-fill chart-fill-${index + 1}`} style={{ width: `${Math.max(4, (value / maxValue) * 100)}%` }} />
+              <span className={`chart-fill chart-fill-${index + 1}`} style={{ height: `${Math.max(5, (value / maxValue) * 100)}%` }} />
             </div>
           </div>
         ))}
@@ -81,10 +183,11 @@ export default function StoryChapter({
       aria-labelledby={headingId}
     >
       <div className="chapter-layout">
-        <article className={`chapter-card${isExpanded ? ' is-open' : ''}`}>
+        <article className={`chapter-card${isExpanded ? ' is-open' : ''}`} onPointerMove={updateCardTilt} onPointerLeave={resetCardTilt}>
           <button
             className="chapter-preview"
             type="button"
+            aria-label={`${isExpanded ? 'Close' : 'Open'} chapter ${chapter.number}: ${chapter.title}`}
             aria-expanded={isExpanded}
             aria-controls={panelId}
             onClick={isExpanded ? onClose : onToggle}
@@ -92,6 +195,11 @@ export default function StoryChapter({
             <span className="chapter-preview-index">
               <span className="chapter-number">{chapter.number}</span>
               <span className="chapter-index-label">CASE<br />CHAPTER</span>
+            </span>
+            <span className={`chapter-art chapter-art-${chapter.id}`}>
+              <ChapterArtwork chapterId={chapter.id} />
+              <span className="chapter-art-index">{chapter.number} / 05</span>
+              <span className="chapter-art-orbit" />
             </span>
             <span className="chapter-preview-copy">
               <span className="chapter-preview-meta">
@@ -128,9 +236,14 @@ export default function StoryChapter({
 
               {content.facts.length > 0 && (
                 <div className="fact-block">
-                  <p className="micro-label">KEY FACTS</p>
+                  <p className="micro-label">THE DETAILS</p>
                   <ul>
-                    {content.facts.map((fact, index) => <li key={`${chapter.id}-fact-${index}`}>{fact}</li>)}
+                    {content.facts.map((fact, index) => (
+                      <li key={`${chapter.id}-fact-${index}`}>
+                        <span className="fact-label">{fact.label}</span>
+                        <span className="fact-copy">{fact.text}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               )}

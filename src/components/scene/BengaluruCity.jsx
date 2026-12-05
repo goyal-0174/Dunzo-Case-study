@@ -7,11 +7,11 @@ const STREET_SPACING = 22;
 const ROAD_COORDS = Array.from({ length: 11 }, (_, index) => -110 + index * STREET_SPACING);
 const GROUND_Y = -0.24;
 const LOT_TOP = 0.055;
-const BUILDING_COLORS = ['#9b9a91', '#b1a99b', '#777f82', '#c0b7a5', '#717b80', '#aaa69c'];
+const BUILDING_COLORS = ['#858f90', '#9a9a93', '#6d797e', '#aaa79e', '#69777c', '#94958e'];
 const TREE_COLORS = ['#526d5b', '#637966', '#4c6559'];
 const SHOP_COLORS = ['#405f59', '#756451', '#5d696c', '#52675f'];
 const ROAD_COLOR = '#343b3e';
-const ROAD_MARK_COLOR = '#b9b8ad';
+const ROAD_MARK_COLOR = '#adb8b7';
 
 function makeRandom(seed) {
   let state = seed >>> 0;
@@ -444,18 +444,18 @@ export default function BengaluruCity({ reducedMotion = false }) {
       </mesh>
 
       <BoxInstances items={city.roads} color={ROAD_COLOR} roughness={0.96} />
-      <BoxInstances items={city.lots} color="#777a72" roughness={0.94} />
+      <BoxInstances items={city.lots} color="#606b68" roughness={0.94} />
       <BoxInstances items={city.parks} color="#536d57" roughness={0.98} />
       <BoxInstances items={city.roadDashes} color={ROAD_MARK_COLOR} roughness={0.88} />
-      <BoxInstances items={city.crosswalks} color="#c5c2b5" roughness={0.88} />
+      <BoxInstances items={city.crosswalks} color="#b4bdb9" roughness={0.88} />
 
       {city.buildings.map((items, index) => (
         <BoxInstances key={`building-${index}`} items={items} color={BUILDING_COLORS[index]} roughness={0.79} castShadow />
       ))}
-      <BoxInstances items={city.facadeBands} color="#777b78" roughness={0.7} castShadow />
-      <BoxInstances items={city.roofBands} color="#777a75" roughness={0.73} castShadow />
+      <BoxInstances items={city.facadeBands} color="#697476" roughness={0.7} castShadow />
+      <BoxInstances items={city.roofBands} color="#626c6e" roughness={0.73} castShadow />
       <WindowInstances items={city.darkWindows} color="#26363b" />
-      <WindowInstances items={city.litWindows} color="#c69a68" emissive="#d9954c" emissiveIntensity={0.34} />
+      <WindowInstances items={city.litWindows} color="#a48d70" emissive="#b3845b" emissiveIntensity={0.17} />
       {city.shopAwnings.map((items, index) => (
         <BoxInstances key={`awning-${index}`} items={items} color={SHOP_COLORS[index]} roughness={0.65} castShadow />
       ))}

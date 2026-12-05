@@ -175,20 +175,20 @@ export default function CityScene({
         reducedMotion={reducedMotion}
       />
 
-      {/* Procedural Studio & Golden-Hour Reflections (zero external HDRI fetches) */}
+      {/* Procedural studio reflections (zero external HDRI fetches). */}
       <Environment resolution={256} frames={1}>
         <Lightformer
           form="rect"
-          intensity={1.6}
-          color="#ffe3b8"
+          intensity={1.15}
+          color="#f0e7d5"
           position={[80, 100, 60]}
           scale={[100, 70, 1]}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="rect"
-          intensity={0.9}
-          color="#ffbfa3"
+          intensity={0.65}
+          color="#d8a58d"
           position={[68, 34, -82]}
           scale={[90, 48, 1]}
           target={[0, 0, 0]}
@@ -211,17 +211,17 @@ export default function CityScene({
         />
       </Environment>
 
-      <color attach="background" args={['#879087']} />
-      <fog attach="fog" args={['#879087', 205, 475]} />
+      <color attach="background" args={['#6c7976']} />
+      <fog attach="fog" args={['#6c7976', 205, 475]} />
 
       {/* Soft warm sky and cool urban ground bounce. */}
-      <hemisphereLight args={['#f1e3cc', '#3c4c46', 1.05]} />
+      <hemisphereLight args={['#dce8e2', '#2d3b39', 0.98]} />
 
       {/* Directional light keeps the street grid legible while shadows add scale. */}
       <directionalLight
         position={[65, 120, 80]}
-        color="#fff0d4"
-        intensity={2.2}
+        color="#f2eee3"
+        intensity={1.9}
         castShadow
         shadow-mapSize={[1536, 1536]}
         shadow-bias={-0.0003}
@@ -235,7 +235,7 @@ export default function CityScene({
 
       <directionalLight position={[-90, 74, -72]} color="#9bb7ab" intensity={0.65} />
 
-      <pointLight position={[0, 18, 38]} color="#ffd8a8" intensity={34} distance={110} decay={2} />
+      <pointLight position={[0, 18, 38]} color="#e7dfd0" intensity={22} distance={110} decay={2} />
 
       <BengaluruCity reducedMotion={reducedMotion} />
 
