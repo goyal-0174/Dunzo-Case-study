@@ -1,19 +1,16 @@
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer, OrbitControls, PerspectiveCamera, Sparkles } from '@react-three/drei';
+import { Environment, Lightformer, OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import { MathUtils, Spherical, Vector3 } from 'three';
-import DioramaBase from './DioramaBase';
-import Buildings from './Buildings';
-import CityDetails from './CityDetails';
-import DeliveryBag from './DeliveryBag';
+import BengaluruCity from './BengaluruCity';
 
 const CAMERA_WAYPOINTS = [
-  { progress: 0, position: [9.2, 7.0, 10.2], target: [0, 0.55, 0], fov: 34 },
-  { progress: 0.19, position: [7.6, 5.5, 8.8], target: [-0.85, 0.55, -0.65], fov: 32.5 },
-  { progress: 0.4, position: [-8.4, 5.8, 7.5], target: [0.85, 0.55, -1.05], fov: 32 },
-  { progress: 0.6, position: [-8.7, 4.9, -6.8], target: [-0.8, 0.5, 0.8], fov: 31.5 },
-  { progress: 0.8, position: [8.0, 4.7, -7.3], target: [0.9, 0.5, 0.75], fov: 31.5 },
-  { progress: 1, position: [9.2, 7.0, 10.2], target: [0, 0.55, 0], fov: 36 },
+  { progress: 0, position: [94, 92, 132], target: [0, 7, 0], fov: 43 },
+  { progress: 0.18, position: [142, 75, 48], target: [16, 8, -12], fov: 41 },
+  { progress: 0.39, position: [28, 70, -134], target: [-8, 7, -24], fov: 42 },
+  { progress: 0.6, position: [-124, 66, -32], target: [8, 8, 2], fov: 41 },
+  { progress: 0.81, position: [-24, 57, 130], target: [-9, 7, 11], fov: 40 },
+  { progress: 1, position: [90, 88, 124], target: [0, 7, 0], fov: 44 },
 ];
 
 function sampleCameraPose(progress) {
@@ -46,10 +43,10 @@ function ResponsiveCameraRig() {
   return (
     <PerspectiveCamera
       makeDefault
-      position={isCompact ? [10.8, 8.2, 11.8] : [9.2, 7.0, 10.2]}
-      fov={isCompact ? 36 : 34}
-      near={0.1}
-      far={100}
+      position={isCompact ? [108, 105, 146] : [94, 92, 132]}
+      fov={isCompact ? 52 : 43}
+      near={0.5}
+      far={900}
     />
   );
 }
@@ -57,6 +54,7 @@ function ResponsiveCameraRig() {
 function ScrollCameraJourney({ scrollProgressRef, controlsRef, reducedMotion }) {
   const cameraRef = useRef(null);
   const width = useThree((state) => state.size.width);
+  const invalidate = useThree((state) => state.invalidate);
   const interactingRef = useRef(false);
   const orbitOffsetRef = useRef({ theta: 0, phi: 0, distanceScale: 1 });
   const scratchRef = useRef({
@@ -80,7 +78,7 @@ function ScrollCameraJourney({ scrollProgressRef, controlsRef, reducedMotion }) 
       if (!camera) return;
       const progress = reducedMotion ? 0 : scrollProgressRef.current;
       const pose = sampleCameraPose(progress);
-      const scale = width < 520 ? 1.15 : 1;
+      const scale = width < 520 ? 1.08 : 1;
       const scratch = scratchRef.current;
       const baseTarget = scratch.baseTarget.set(...pose.target);
       const basePosition = scratch.basePosition.set(...pose.position).multiplyScalar(scale);
@@ -104,6 +102,12 @@ function ScrollCameraJourney({ scrollProgressRef, controlsRef, reducedMotion }) 
     };
   }, [controlsRef, reducedMotion, scrollProgressRef, width]);
 
+  useEffect(() => {
+    const requestRender = () => invalidate();
+    window.addEventListener('scroll', requestRender, { passive: true });
+    return () => window.removeEventListener('scroll', requestRender);
+  }, [invalidate]);
+
   useFrame((state, delta) => {
     const camera = state.camera;
     cameraRef.current = camera;
@@ -113,7 +117,8 @@ function ScrollCameraJourney({ scrollProgressRef, controlsRef, reducedMotion }) 
 
     const progress = reducedMotion ? 0 : scrollProgressRef.current;
     const pose = sampleCameraPose(progress);
-    const scale = width < 520 ? 1.15 : 1;
+    const isCompact = width < 520;
+    const scale = isCompact ? 1.08 : 1;
     const scratch = scratchRef.current;
     const orbitOffset = orbitOffsetRef.current;
     const baseTarget = scratch.baseTarget.set(...pose.target);
@@ -140,26 +145,25 @@ function ScrollCameraJourney({ scrollProgressRef, controlsRef, reducedMotion }) 
       camera.lookAt(baseTarget);
     }
 
-    const nextFov = MathUtils.damp(camera.fov, pose.fov, speed, delta);
+    const nextFov = MathUtils.damp(camera.fov, pose.fov + (isCompact ? 9 : 0), speed, delta);
     if (Math.abs(camera.fov - nextFov) > 0.001) {
       camera.fov = nextFov;
       camera.updateProjectionMatrix();
     }
+
+    const targetStillMoving = controls && controls.target.distanceToSquared(baseTarget) > 0.0025;
+    const cameraStillMoving = camera.position.distanceToSquared(desiredPosition) > 0.0025;
+    const fovStillMoving = Math.abs(camera.fov - (pose.fov + (isCompact ? 9 : 0))) > 0.05;
+    if (delta < 0.1 && (targetStillMoving || cameraStillMoving || fovStillMoving)) invalidate();
   }, -1);
 
   return null;
 }
 
 export default function CityScene({
-  activeChapter = 1,
-  storyMode = 'actual',
   reducedMotion = false,
   scrollProgressRef,
 }) {
-  const storyProgress = Math.min(4, Math.max(0, activeChapter - 1));
-  const chapterActivity = [1, 0.84, 0.68, 0.48, 0.08];
-  const activity = storyMode === 'actual' ? chapterActivity[storyProgress] : 1;
-  const particleOpacity = storyMode === 'actual' ? [0.42, 0.37, 0.32, 0.25, 0.08][storyProgress] : 0.34;
   const controlsRef = useRef(null);
 
   return (
@@ -177,87 +181,73 @@ export default function CityScene({
           form="rect"
           intensity={1.6}
           color="#ffe3b8"
-          position={[8, 10, 6]}
-          scale={[10, 10, 1]}
+          position={[80, 100, 60]}
+          scale={[100, 70, 1]}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="rect"
           intensity={0.9}
           color="#ffbfa3"
-          position={[6, 3, -8]}
-          scale={[8, 4, 1]}
+          position={[68, 34, -82]}
+          scale={[90, 48, 1]}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="rect"
           intensity={1.1}
           color="#8fb8ff"
-          position={[-8, 6, -6]}
-          scale={[10, 6, 1]}
+          position={[-92, 72, -65]}
+          scale={[100, 62, 1]}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="ring"
           intensity={0.7}
           color="#00ffa4"
-          position={[0, -4, 0]}
+          position={[0, -45, 0]}
           rotation={[-Math.PI / 2, 0, 0]}
-          scale={[6, 6, 1]}
+          scale={[65, 65, 1]}
         />
       </Environment>
 
-      {/* Soft Warm Sky / Cool Twilight Ground Bounce */}
-      <hemisphereLight args={['#ffe8cc', '#2a374a', 0.85]} />
+      <color attach="background" args={['#879087']} />
+      <fog attach="fog" args={['#879087', 205, 475]} />
 
-      {/* Golden-Hour Key Light Casting Crisp Architectural Shadows */}
+      {/* Soft warm sky and cool urban ground bounce. */}
+      <hemisphereLight args={['#f1e3cc', '#3c4c46', 1.05]} />
+
+      {/* Directional light keeps the street grid legible while shadows add scale. */}
       <directionalLight
-        position={[9, 13, 7]}
+        position={[65, 120, 80]}
         color="#fff0d4"
-        intensity={2.25}
+        intensity={2.2}
         castShadow
-        shadow-mapSize={[2048, 2048]}
-        shadow-bias={-0.0004}
-        shadow-camera-left={-7.5}
-        shadow-camera-right={7.5}
-        shadow-camera-top={7.5}
-        shadow-camera-bottom={-7.5}
+        shadow-mapSize={[1536, 1536]}
+        shadow-bias={-0.0003}
+        shadow-camera-left={-125}
+        shadow-camera-right={125}
+        shadow-camera-top={125}
+        shadow-camera-bottom={-125}
         shadow-camera-near={1}
-        shadow-camera-far={30}
+        shadow-camera-far={330}
       />
 
-      {/* Cool Twilight Rim Light for Depth & Silhouette Separation */}
-      <directionalLight position={[-8, 6, -7]} color="#99beff" intensity={0.85} />
+      <directionalLight position={[-90, 74, -72]} color="#9bb7ab" intensity={0.65} />
 
-      {/* Gentle Warm Front Fill for Foreground Shopfronts */}
-      <pointLight position={[0, 3.8, 4.8]} color="#ffd8a8" intensity={6.5} distance={15} decay={2} />
+      <pointLight position={[0, 18, 38]} color="#ffd8a8" intensity={34} distance={110} decay={2} />
 
-      {/* Existing miniature city diorama; camera keyframes follow narrative scroll. */}
-      <group position={[0, -0.35, 0]}>
-        <DioramaBase />
-        <Buildings />
-        <CityDetails activeChapter={activeChapter} storyMode={storyMode} reducedMotion={reducedMotion} />
-        <DeliveryBag reducedMotion={reducedMotion} />
-        <Sparkles
-          count={28}
-          scale={[9.2, 3.2, 9.2]}
-          position={[0, 1.5, 0]}
-          size={1.6}
-          speed={reducedMotion ? 0 : 0.22 * activity}
-          opacity={particleOpacity}
-          color="#ffe3a8"
-        />
-      </group>
+      <BengaluruCity reducedMotion={reducedMotion} />
 
       <OrbitControls
         ref={controlsRef}
-        target={[0, 0.55, 0]}
+        target={[0, 7, 0]}
         enableZoom={false}
         enablePan={false}
         enableDamping
         dampingFactor={0.05}
-        minPolarAngle={0.68}
-        maxPolarAngle={1.32}
+        minPolarAngle={0.48}
+        maxPolarAngle={1.42}
         autoRotate={false}
       />
     </>

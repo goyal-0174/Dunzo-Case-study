@@ -7,8 +7,8 @@ import './App.css';
 const SceneCanvas = lazy(() => import('./components/SceneCanvas'));
 
 const STORY_MODES = [
-  { id: 'actual', label: 'Actual Dunzo journey' },
-  { id: 'revival', label: 'Alternative revival' },
+  { id: 'actual', label: 'Actual Dunzo Journey' },
+  { id: 'revival', label: 'Alternative Revival' },
 ];
 
 function useReducedMotionPreference() {
@@ -42,6 +42,7 @@ function useWebGLAvailability() {
 function App() {
   const [mode, setMode] = useState('actual');
   const [activeChapter, setActiveChapter] = useState(STRATEGIC_CHAPTERS[0].id);
+  const [expandedChapter, setExpandedChapter] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState('loss');
   const [evidence, setEvidence] = useState(null);
   const reducedMotion = useReducedMotionPreference();
@@ -158,6 +159,7 @@ function App() {
     event.preventDefault();
     const nextMode = STORY_MODES[nextIndex].id;
     setMode(nextMode);
+    setExpandedChapter(null);
     tabRefs.current[nextMode]?.focus();
   };
 
@@ -231,7 +233,10 @@ function App() {
               aria-selected={mode === item.id}
               aria-controls="story-panel"
               tabIndex={mode === item.id ? 0 : -1}
-              onClick={() => setMode(item.id)}
+              onClick={() => {
+                setMode(item.id);
+                setExpandedChapter(null);
+              }}
               onKeyDown={(event) => handleModeKeyDown(event, item.id)}
             >
               <span className="mode-tab-dot" aria-hidden="true" />
@@ -290,6 +295,9 @@ function App() {
                 chapter={chapter}
                 content={content}
                 mode={mode}
+                isExpanded={expandedChapter === chapter.id}
+                onToggle={() => setExpandedChapter((current) => current === chapter.id ? null : chapter.id)}
+                onClose={() => setExpandedChapter(null)}
                 onOpenSources={openEvidence}
                 selectedMetric={selectedMetric}
                 onMetricChange={setSelectedMetric}
