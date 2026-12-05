@@ -4390,14 +4390,17 @@ html {
 
 .website[data-mode='revival'] .rv-heatmap {
   display: grid;
-  grid-template-columns: 78px repeat(5, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   align-items: stretch;
 }
 
 .website[data-mode='revival'] .rv-risk-heads,
 .website[data-mode='revival'] .rv-risk-row {
-  display: contents;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 78px repeat(5, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .website[data-mode='revival'] .rv-risk-heads > span,
@@ -4441,6 +4444,28 @@ html {
   text-align: center;
 }
 
+.website[data-mode='revival'] .rv-risk-row > .rv-risk-cell {
+  min-height: 58px;
+  border-color: rgba(7, 28, 24, 0.8);
+  color: #09231d;
+}
+
+.website[data-mode='revival'] .rv-risk-cell--coral {
+  background-color: #ff5757;
+}
+
+.website[data-mode='revival'] .rv-risk-cell--orange {
+  background-color: #ff914d;
+}
+
+.website[data-mode='revival'] .rv-risk-cell--mint {
+  background-color: #4deec0;
+}
+
+.website[data-mode='revival'] .rv-risk-cell--green {
+  background-color: #56c98a;
+}
+
 .website[data-mode='revival'] .rv-legend {
   gap: 9px;
   margin: 14px 0 0 86px;
@@ -4450,8 +4475,16 @@ html {
   flex: 0 0 18px;
   width: 18px;
   height: 18px;
-  background-color: #29433f;
   border-color: rgba(160, 205, 190, 0.45);
+}
+
+.website[data-mode='revival'] .rv-legend .rv-legend__inherent {
+  background: linear-gradient(90deg, #ff5757 0 50%, #ff914d 50% 100%);
+}
+
+.website[data-mode='revival'] .rv-legend .rv-legend__residual {
+  margin-left: 8px;
+  background: linear-gradient(90deg, #4deec0 0 50%, #56c98a 50% 100%);
 }
 
 .website[data-mode='revival'] .rv-legend p {
@@ -4566,13 +4599,20 @@ html {
   }
 
   .website[data-mode='revival'] .rv-heatmap {
-    grid-template-columns: 54px repeat(5, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .website[data-mode='revival'] .rv-risk-heads,
+  .website[data-mode='revival'] .rv-risk-row {
+    grid-template-columns: 70px repeat(5, minmax(0, 1fr));
     gap: 5px;
   }
 
   .website[data-mode='revival'] .rv-risk-heads > span {
     font-size: 8px;
     letter-spacing: 0;
+    line-height: 1.25;
   }
 
   .website[data-mode='revival'] .rv-risk-row > span {
@@ -4587,7 +4627,8 @@ html {
   }
 
   .website[data-mode='revival'] .rv-legend {
-    margin-left: 59px;
+    margin-left: 0;
+    flex-wrap: wrap;
   }
 
   .website[data-mode='revival'] .rv-break-even {
