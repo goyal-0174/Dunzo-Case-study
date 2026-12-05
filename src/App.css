@@ -4450,19 +4450,19 @@ html {
   color: #09231d;
 }
 
-.website[data-mode='revival'] .rv-risk-cell--coral {
+.website[data-mode='revival'] .rv-risk-row > span.rv-risk-cell--coral {
   background-color: #ff5757;
 }
 
-.website[data-mode='revival'] .rv-risk-cell--orange {
+.website[data-mode='revival'] .rv-risk-row > span.rv-risk-cell--orange {
   background-color: #ff914d;
 }
 
-.website[data-mode='revival'] .rv-risk-cell--mint {
+.website[data-mode='revival'] .rv-risk-row > span.rv-risk-cell--mint {
   background-color: #4deec0;
 }
 
-.website[data-mode='revival'] .rv-risk-cell--green {
+.website[data-mode='revival'] .rv-risk-row > span.rv-risk-cell--green {
   background-color: #56c98a;
 }
 
