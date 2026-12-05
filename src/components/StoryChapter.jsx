@@ -1,3 +1,5 @@
+import RevivalVisuals from './RevivalVisuals';
+
 function ChapterArtwork({ chapterId }) {
   const common = (
     <>
@@ -229,7 +231,7 @@ export default function StoryChapter({
               <span className="chapter-preview-meta">
                 <span>{isAlternative ? 'COUNTERFACTUAL' : chapter.period}</span>
                 <span className="preview-meta-dot" aria-hidden="true" />
-                <span>{isAlternative ? 'PROPOSAL PENDING' : 'DOCUMENTED JOURNEY'}</span>
+                <span>{isAlternative ? 'PROPOSED REVIVAL' : 'DOCUMENTED JOURNEY'}</span>
               </span>
               <span className="chapter-preview-title" id={headingId}>{chapter.title}</span>
               <span className="chapter-preview-headline">{content.headline}</span>
@@ -260,7 +262,9 @@ export default function StoryChapter({
                 <p>{content.centralIdea}</p>
               </section>
 
-              {content.facts.length > 0 && (
+              {isAlternative ? (
+                <RevivalVisuals chapterId={chapter.id} />
+              ) : content.facts.length > 0 && (
                 <div className={`fact-block fact-block--${chapter.id}`}>
                   <ul>
                     {content.facts.map((fact, index) => (
@@ -287,16 +291,7 @@ export default function StoryChapter({
                 </div>
               )}
 
-              {isAlternative && (
-                <div className="strategy-prompt">
-                  <span className="prompt-mark" aria-hidden="true">+</span>
-                  <div>
-                    <p className="strategy-prompt-title">{content.promptTitle}</p>
-                    <p className="micro-label">TEAM INPUT NEEDED · COUNTERFACTUAL</p>
-                    <p>{content.prompt}</p>
-                  </div>
-                </div>
-              )}
+              {isAlternative && <p className="revival-proposal-note">PROPOSED REVIVAL FRAMEWORK · TARGETS AND ECONOMICS ARE ILLUSTRATIVE ASSUMPTIONS</p>}
 
               <div className="chapter-footer">
                 <div className="chapter-footer-actions">
@@ -305,7 +300,7 @@ export default function StoryChapter({
                       <span className="evidence-icon" aria-hidden="true">↗</span>
                       Sources & evidence <span className="source-count">{String(content.sources.length).padStart(2, '0')}</span>
                     </button>
-                  ) : (
+                  ) : !isAlternative && (
                     <span className="evidence-pending">Strategy content pending</span>
                   )}
                   <button className="chapter-close-button" type="button" onClick={onClose}>

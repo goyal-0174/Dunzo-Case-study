@@ -281,7 +281,7 @@ function App() {
           <span>{mode === 'actual' ? '01 / DOCUMENTED JOURNEY' : '02 / ALTERNATIVE SCENARIO'}</span>
           <p>{mode === 'actual'
             ? 'Facts and analysis are labelled separately. Open a chapter’s evidence panel to inspect sources.'
-            : 'This is a counterfactual framework—not a prediction or a claim about what happened. Strategy content remains pending until the team’s approved actions, assumptions, and measures are settled.'}</p>
+            : 'A proposed counterfactual strategy, with illustrative economics and targets clearly distinguished from Dunzo’s documented history.'}</p>
         </div>
 
         <div className="chapter-list">

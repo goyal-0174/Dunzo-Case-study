@@ -293,18 +293,17 @@ export const ACTUAL_DUNZO_JOURNEY = [
 ];
 
 export const ALTERNATIVE_REVIVAL = [
-  { id: 'core-proposition', headline: 'Choose the customer and local need.', question: 'Which customer and local need comes first?', centralIdea: 'Start with a specific local need; leave the solution open.', promptTitle: 'CUSTOMER AND LOCAL NEED', prompt: 'Define the customer and local problem your strategy would choose to solve first.' },
-  { id: 'market-shift', headline: 'Choose a position in a changed market.', question: 'Where would a revival choose to compete?', centralIdea: 'Choose a market position to test—not an assumed competitive win.', promptTitle: 'MARKET RESPONSE', prompt: 'State how your strategy responds to customer expectations, competitors, and capital conditions.' },
-  { id: 'strategic-choices', headline: 'Make the trade-offs explicit.', question: 'Which trade-offs would the proposal accept?', centralIdea: 'For each expansion bet, name the capability gained and the cost carried.', promptTitle: 'PROPOSED TRADE-OFFS', prompt: 'Set out the strategic choices and deliberate trade-offs your team proposes.' },
-  { id: 'operating-economics', headline: 'Prove the operating equation.', question: 'What must the operating model prove?', centralIdea: 'Treat unit economics and funding needs as assumptions to test, not results.', promptTitle: 'ASSUMPTIONS TO PROVE', prompt: 'Specify the order, fulfilment, marketing, and funding assumptions your model must prove.' },
-  { id: 'business-outcome', headline: 'Set milestones and guardrails.', question: 'What evidence would justify continuing?', centralIdea: 'Set milestones and stop/go guardrails; assume no revival outcome.', promptTitle: 'VIABILITY TEST', prompt: 'Define the milestones and guardrails that would indicate a viable outcome.' },
+  { id: 'core-proposition', headline: 'Concentrate demand before expansion.', question: 'Why does cluster density come first?', centralIdea: 'Dunzo should rebuild quick commerce around concentrated demand and shared fulfilment infrastructure, then expand only when cluster economics are validated.' },
+  { id: 'market-shift', headline: 'Respond to higher speed and capital demands.', question: 'How should the proposal respond to market change?', centralIdea: 'Compete for dense local demand with disciplined fulfilment as quick commerce raises the speed and infrastructure bar.' },
+  { id: 'strategic-choices', headline: 'Improve productivity and revenue quality.', question: 'Which operating choices improve productivity?', centralIdea: 'Operational transformation and deliberate product selection should improve productivity and the quality of revenue.' },
+  { id: 'operating-economics', headline: 'Improve contribution and store density.', question: 'What must the operating model prove?', centralIdea: 'Recovery depends on improving contribution per order and reaching sustainable store-level order density.' },
+  { id: 'business-outcome', headline: 'Measure execution, risk and sustainability.', question: 'What evidence would justify continuing?', centralIdea: 'Judge a revival by measurable execution milestones, controlled risks and sustainable operating targets.' },
 ].map((chapter) => ({
   ...chapter,
-  eyebrow: 'COUNTERFACTUAL SCENARIO · STRATEGY NOT YET SUPPLIED',
+  eyebrow: 'PROPOSED REVIVAL · ILLUSTRATIVE SCENARIO',
   centralIdeaLabel: 'COUNTERFACTUAL LENS',
   facts: [],
   analysis: '',
-  takeaway: 'Alternative scenario · illustrative, not historical.',
   visualCue: 'The existing city remains as a neutral backdrop; no revival outcomes are implied.',
   sources: [],
 }));
