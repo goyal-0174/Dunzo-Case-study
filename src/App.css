@@ -3620,3 +3620,416 @@ html {
     transform: none !important;
   }
 }
+
+
+/* Focused readability and grouped-chart correction; preserve the established scene and card interaction. */
+.logo-wordmark {
+  display: inline-block;
+  color: #00d084;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+
+.chapter-details .chapter-narrative {
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.76;
+}
+
+.chapter-details-header .chapter-eyebrow {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.chapter-editorial-note {
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.chapter-editorial-note strong {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.chapter-details .fact-block ul {
+  margin-top: 8px;
+  gap: 8px 30px;
+}
+
+.chapter-details .fact-block li {
+  min-height: 0;
+  padding: 16px 0 17px;
+  display: block;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.fact-label {
+  margin: 0 0 7px;
+  display: block;
+  color: #d0e6d6;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+}
+
+.fact-copy {
+  display: block;
+  color: #c7d1c9;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.fact-emphasis {
+  color: #f1f3ec;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 220, 172, 0.5);
+  text-underline-offset: 3px;
+}
+
+.chapter-details .chapter-scene-cue .micro-label,
+.chapter-details .analysis-block > .micro-label,
+.chapter-details .strategy-prompt .micro-label {
+  font-size: 9px;
+}
+
+.chapter-details .chapter-scene-cue p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.chapter-details .analysis-block {
+  margin-top: 24px;
+  padding-top: 17px;
+}
+
+.analysis-heading {
+  max-width: 700px;
+  margin: 8px 0 0;
+  color: #e3ece4;
+  font-size: clamp(16px, 1.7vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.chapter-details .analysis-block > p:last-child {
+  max-width: 720px;
+  margin-top: 8px;
+  color: #c4cec5;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.chapter-details .strategy-prompt {
+  margin-top: 24px;
+  padding: 16px 0 16px 16px;
+}
+
+.strategy-prompt-title {
+  margin: 0 0 6px;
+  color: #f0d4ba;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.chapter-details .strategy-prompt p:last-child {
+  font-size: 15px;
+  line-height: 1.68;
+}
+
+.chapter-details .takeaway {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.chapter-details .takeaway > span {
+  font-size: 10px;
+}
+
+.chapter-details .economics-panel {
+  padding: 20px 20px 18px;
+  border: 1px solid rgba(202, 222, 207, 0.12);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(8, 16, 17, 0.65), rgba(8, 15, 17, 0.38));
+}
+
+.economics-heading h4 {
+  font-size: 17px;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #c4d1c6;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.legend-fy22 {
+  background: #90c6a2;
+}
+
+.legend-fy23 {
+  background: #4cd28b;
+}
+
+.grouped-chart-scroll {
+  max-width: 100%;
+  margin-top: 14px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: rgba(140, 205, 166, 0.35) transparent;
+  scrollbar-width: thin;
+}
+
+.grouped-chart {
+  width: 100%;
+  min-width: 700px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.grouped-chart .chart-axis-title,
+.grouped-chart .chart-tick text {
+  fill: #aebbb1;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.grouped-chart .chart-axis-title {
+  fill: #d4e3d7;
+  font-size: 13px;
+}
+
+.grouped-chart .chart-tick line {
+  stroke: rgba(215, 232, 218, 0.1);
+  stroke-width: 1;
+}
+
+.grouped-chart .chart-tick:first-of-type line {
+  stroke: rgba(215, 232, 218, 0.3);
+}
+
+.grouped-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: grouped-bar-enter 540ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.grouped-bar-1 {
+  fill: #90c6a2;
+  filter: drop-shadow(0 2px 5px rgba(93, 164, 118, 0.13));
+}
+
+.grouped-bar-2 {
+  fill: #4cd28b;
+  filter: drop-shadow(0 2px 6px rgba(59, 197, 125, 0.17));
+  animation-delay: 90ms;
+}
+
+.chart-bar-group:nth-of-type(2) .grouped-bar { animation-delay: 130ms; }
+.chart-bar-group:nth-of-type(3) .grouped-bar { animation-delay: 220ms; }
+.chart-bar-group:nth-of-type(4) .grouped-bar { animation-delay: 280ms; }
+.chart-bar-group:nth-of-type(5) .grouped-bar { animation-delay: 370ms; }
+.chart-bar-group:nth-of-type(6) .grouped-bar { animation-delay: 430ms; }
+
+@keyframes grouped-bar-enter {
+  from { opacity: 0.45; transform: scaleY(0.86); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+.grouped-chart .chart-value {
+  fill: #e8f0e8;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.grouped-chart .chart-category-label {
+  fill: #d4ded5;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chart-caption {
+  margin-top: 10px;
+  color: #a6b2a8;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.unit-economics {
+  margin-top: 18px;
+  padding-top: 17px;
+  grid-template-columns: minmax(210px, 0.85fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.unit-stat-heading {
+  color: #aabbb0;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
+}
+
+.unit-stat-value {
+  margin-top: 3px;
+  font-size: 25px;
+}
+
+.unit-stat-label {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.unit-stat-period {
+  font-size: 11px;
+}
+
+.unit-stat-note {
+  gap: 10px;
+  color: #b8c4ba;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.unit-stat-secondary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  font-size: 13px;
+}
+
+.unit-stat-secondary .unit-stat-heading {
+  flex-basis: 100%;
+}
+
+.unit-stat-secondary strong {
+  font-size: 20px;
+}
+
+@media (max-width: 760px) {
+  .chapter-details .chapter-narrative {
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  .chapter-editorial-note {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .chapter-details .fact-block ul {
+    gap: 4px 0;
+  }
+
+  .chapter-details .fact-block li {
+    padding: 15px 0 16px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .fact-label {
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .fact-copy {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .chapter-details .chapter-scene-cue p,
+  .chapter-details .analysis-block > p:last-child,
+  .chapter-details .strategy-prompt p:last-child {
+    font-size: 14px;
+  }
+
+  .analysis-heading {
+    font-size: 17px;
+  }
+
+  .chapter-details .takeaway {
+    font-size: 14px;
+  }
+
+  .chapter-details .economics-panel {
+    padding: 15px 12px 14px;
+  }
+
+  .economics-heading h4 {
+    font-size: 15px;
+  }
+
+  .chart-legend {
+    gap: 9px;
+    font-size: 9px;
+  }
+
+  .grouped-chart {
+    min-width: 700px;
+  }
+
+  .chart-caption {
+    font-size: 10px;
+  }
+
+  .unit-economics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .unit-stat-note {
+    padding-top: 12px;
+    border-top: 1px solid rgba(229, 238, 229, 0.1);
+  }
+}
+
+@media (max-width: 360px) {
+  .fact-label {
+    font-size: 12px;
+  }
+
+  .fact-copy {
+    font-size: 14px;
+  }
+
+  .chart-legend {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grouped-bar {
+    animation: none !important;
+  }
+}

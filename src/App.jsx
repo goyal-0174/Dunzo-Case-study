@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import StoryChapter from './components/StoryChapter';
 import { ACTUAL_DUNZO_JOURNEY, ALTERNATIVE_REVIVAL, STRATEGIC_CHAPTERS } from './data/caseStudyContent';
-import dunzoLogo from './assets/dunzo-logo.png';
 import './App.css';
 
 const SceneCanvas = lazy(() => import('./components/SceneCanvas'));
@@ -43,7 +42,6 @@ function App() {
   const [mode, setMode] = useState('actual');
   const [activeChapter, setActiveChapter] = useState(STRATEGIC_CHAPTERS[0].id);
   const [expandedChapter, setExpandedChapter] = useState(null);
-  const [selectedMetric, setSelectedMetric] = useState('loss');
   const [evidence, setEvidence] = useState(null);
   const reducedMotion = useReducedMotionPreference();
   const webglAvailable = useWebGLAvailability();
@@ -207,7 +205,7 @@ function App() {
 
       <header className="navbar">
         <a className="logo" href="#top" aria-label="Dunzo case study home">
-          <img src={dunzoLogo} alt="Dunzo" className="logo-img" />
+          <span className="logo-wordmark">Dunzo</span>
         </a>
         <div className="nav-context">
           <span>AN INTERACTIVE BUSINESS CASE</span>
@@ -283,7 +281,7 @@ function App() {
           <span>{mode === 'actual' ? '01 / DOCUMENTED JOURNEY' : '02 / ALTERNATIVE SCENARIO'}</span>
           <p>{mode === 'actual'
             ? 'Facts and analysis are labelled separately. Open a chapter’s evidence panel to inspect sources.'
-            : 'This is a counterfactual framework—not a claim about what happened. Strategy content is intentionally pending.'}</p>
+            : 'This is a counterfactual framework—not a prediction or a claim about what happened. Strategy content remains pending until the team’s approved actions, assumptions, and measures are settled.'}</p>
         </div>
 
         <div className="chapter-list">
@@ -299,8 +297,6 @@ function App() {
                 onToggle={() => setExpandedChapter((current) => current === chapter.id ? null : chapter.id)}
                 onClose={() => setExpandedChapter(null)}
                 onOpenSources={openEvidence}
-                selectedMetric={selectedMetric}
-                onMetricChange={setSelectedMetric}
               />
             );
           })}

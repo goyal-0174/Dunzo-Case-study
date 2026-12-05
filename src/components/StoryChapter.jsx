@@ -100,60 +100,86 @@ function resetCardTilt(event) {
   card.style.setProperty('--card-light-y', '50%');
 }
 
-function EconomicsChart({ economics, selectedMetric, onMetricChange }) {
-  const metric = economics.metrics[selectedMetric] || economics.metrics.loss;
-  const maxValue = Math.max(...metric.values);
-  const metricLabels = { revenue: 'Revenue', expenses: 'Expenses', loss: 'Accounting loss' };
+function highlightEvidence(text) {
+  const pattern = /(5,000|20–45 minutes|10-minute|US\$200 million|US\$240 million|25\.8%|US\$2 billion|75%|US\$665 million|June 2021|January 2022|April 2023|FY22|FY23|~₹230|>₹176 crore|₹11\.4 crore|over 300|January 2025|June 2022|Dunzo Daily|Reliance Retail)/g;
+  return text.split(pattern).map((part, index) => (
+    index % 2 === 1 ? <strong className="fact-emphasis" key={`${part}-${index}`}>{part}</strong> : part
+  ));
+}
+
+function EconomicsChart({ economics }) {
+  const metrics = [
+    { key: 'revenue', label: 'Operating Revenue' },
+    { key: 'expenses', label: 'Total Expenses' },
+    { key: 'loss', label: 'Accounting Loss' },
+  ];
+  const chart = { top: 50, bottom: 318, left: 90, right: 820, max: 2500 };
+  const chartHeight = chart.bottom - chart.top;
+  const yForValue = (value) => chart.bottom - (value / chart.max) * chartHeight;
+  const formatTick = (value) => value.toLocaleString('en-IN');
+  const formatCr = (value) => `₹${value.toLocaleString('en-IN', { maximumFractionDigits: 1 })}`;
 
   return (
     <section className="economics-panel" aria-labelledby="economics-title">
       <div className="economics-heading">
         <div>
           <p className="micro-label">REPORTED FINANCIALS</p>
-          <h4 id="economics-title">Two fiscal years, one measure</h4>
+          <h4 id="economics-title">Annual performance · FY22 vs FY23</h4>
         </div>
-        <span className="unit-label">INR CRORE</span>
+        <div className="chart-legend" aria-label="Fiscal year legend">
+          <span><i className="legend-swatch legend-fy22" />FY22</span>
+          <span><i className="legend-swatch legend-fy23" />FY23</span>
+        </div>
       </div>
 
-      <div className="metric-switch" role="group" aria-label="Choose a financial metric">
-        {Object.entries(economics.metrics).map(([key, item]) => (
-          <button
-            key={key}
-            type="button"
-            className={selectedMetric === key ? 'metric-button is-selected' : 'metric-button'}
-            aria-pressed={selectedMetric === key}
-            onClick={() => onMetricChange(key)}
-          >
-            {metricLabels[key] || item.label}
-          </button>
-        ))}
+      <div className="grouped-chart-scroll" role="img" aria-label="Grouped annual financial comparison in crore rupees: operating revenue FY22 54.3 and FY23 226.6; total expenses FY22 531.7 and FY23 2,054.4; accounting loss FY22 464 and FY23 1,801.8. All categories share a zero to 2,500 crore axis.">
+        <svg className="grouped-chart" viewBox="0 0 900 390" aria-hidden="true" focusable="false">
+          <text className="chart-axis-title" x="26" y="184" transform="rotate(-90 26 184)">₹ crore</text>
+          {[0, 500, 1000, 1500, 2000, 2500].map((tick) => {
+            const y = yForValue(tick);
+            return (
+              <g className="chart-tick" key={tick}>
+                <text x="76" y={y + 4} textAnchor="end">{formatTick(tick)}</text>
+                <line x1={chart.left} x2={chart.right} y1={y} y2={y} />
+              </g>
+            );
+          })}
+          {metrics.map((item, metricIndex) => {
+            const center = 205 + metricIndex * 245;
+            const metricData = economics.metrics[item.key];
+            return (
+              <g className="chart-category" key={item.key}>
+                {metricData.values.map((value, yearIndex) => {
+                  const x = center + (yearIndex === 0 ? -43 : 15);
+                  const y = yForValue(value);
+                  const height = chart.bottom - y;
+                  const textX = x + 17;
+                  return (
+                    <g className={`chart-bar-group chart-bar-group-${yearIndex + 1}`} key={economics.periods[yearIndex]}>
+                      <rect className={`grouped-bar grouped-bar-${yearIndex + 1}`} x={x} y={y} width="34" height={height} rx="8" />
+                      <text className="chart-value" x={textX} y={Math.max(chart.top - 4, y - 9)} textAnchor="middle">{formatCr(value)}</text>
+                    </g>
+                  );
+                })}
+                <text className="chart-category-label" x={center} y="350" textAnchor="middle">{item.label}</text>
+              </g>
+            );
+          })}
+        </svg>
       </div>
 
-      <div className={`chart-rows chart-metric-${selectedMetric}`} role="img" aria-label={`${metric.label}: ${economics.periods[0]} ${metric.display[0]}, ${economics.periods[1]} ${metric.display[1]}`}>
-        {metric.values.map((value, index) => (
-          <div className="chart-row" key={economics.periods[index]}>
-            <div className="chart-row-label">
-              <span>{economics.periods[index]}</span>
-              <strong>{metric.display[index]}</strong>
-            </div>
-            <div className="chart-track" aria-hidden="true">
-              <span className={`chart-fill chart-fill-${index + 1}`} style={{ height: `${Math.max(5, (value / maxValue) * 100)}%` }} />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <p className="chart-caption">{metric.label}. Fiscal years ended 31 March. Reported accounting loss is not EBITDA loss.</p>
+      <p className="chart-caption">Fiscal years ended 31 March. All bars use one zero-based ₹-crore scale. Reported annual accounting loss is not EBITDA loss.</p>
 
       <div className="unit-economics">
         <div className="unit-stat">
+          <span className="unit-stat-heading">H1 2022 · DUNZO DAILY</span>
           <span className="unit-stat-value">{economics.perOrder.value}</span>
           <span className="unit-stat-label">{economics.perOrder.label}</span>
           <span className="unit-stat-period">{economics.perOrder.period}</span>
         </div>
         <div className="unit-stat-note">
           <span>{economics.perOrder.note}</span>
-          <span className="unit-stat-secondary"><strong>{economics.ebitda.value}</strong> {economics.ebitda.label} · {economics.ebitda.period}</span>
+          <span className="unit-stat-secondary"><span className="unit-stat-heading">JUNE 2022 · DUNZO OVERALL</span><strong>{economics.ebitda.value}</strong> {economics.ebitda.label} · {economics.ebitda.period}</span>
         </div>
       </div>
     </section>
@@ -168,8 +194,6 @@ export default function StoryChapter({
   onToggle,
   onClose,
   onOpenSources,
-  selectedMetric,
-  onMetricChange,
 }) {
   const isAlternative = mode === 'revival';
   const panelId = `chapter-details-${chapter.id}`;
@@ -232,16 +256,15 @@ export default function StoryChapter({
               </div>
 
               <p className="chapter-narrative">{content.narrative}</p>
-              {content.editorialNote && <p className="chapter-editorial-note"><strong>DATE NOTE</strong><span>{content.editorialNote}</span></p>}
+              {content.editorialNote && <p className="chapter-editorial-note"><strong>{content.editorialNoteTitle}</strong><span>{content.editorialNote}</span></p>}
 
               {content.facts.length > 0 && (
                 <div className="fact-block">
-                  <p className="micro-label">THE DETAILS</p>
                   <ul>
                     {content.facts.map((fact, index) => (
                       <li key={`${chapter.id}-fact-${index}`}>
                         <span className="fact-label">{fact.label}</span>
-                        <span className="fact-copy">{fact.text}</span>
+                        <span className="fact-copy">{highlightEvidence(fact.text)}</span>
                       </li>
                     ))}
                   </ul>
@@ -251,8 +274,6 @@ export default function StoryChapter({
               {content.economics && (
                 <EconomicsChart
                   economics={content.economics}
-                  selectedMetric={selectedMetric}
-                  onMetricChange={onMetricChange}
                 />
               )}
 
@@ -265,6 +286,7 @@ export default function StoryChapter({
               {!isAlternative && (
                 <div className="analysis-block">
                   <p className="micro-label">ANALYSIS · NOT A REPORTED FACT</p>
+                  <h3 className="analysis-heading">{content.analysisHeading}</h3>
                   <p>{content.analysis}</p>
                 </div>
               )}
@@ -273,6 +295,7 @@ export default function StoryChapter({
                 <div className="strategy-prompt">
                   <span className="prompt-mark" aria-hidden="true">+</span>
                   <div>
+                    <p className="strategy-prompt-title">{content.promptTitle}</p>
                     <p className="micro-label">TEAM INPUT NEEDED · COUNTERFACTUAL</p>
                     <p>{content.prompt}</p>
                   </div>
