@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "path": "/", "title": "Dunzo Case Study" },
+    { "path": "/city-engine/", "title": "Dunzo: The City Engine" }
+  ]
+}
