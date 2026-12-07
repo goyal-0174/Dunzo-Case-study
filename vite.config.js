@@ -1,8 +1,18 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
-// https://vite.dev/config/
+const projectRoot = new URL('.', import.meta.url);
+
 export default defineConfig({
-  base: '/Dunzo-Case-study/',
+  base: process.env.VITE_BASE_PATH || '/Dunzo-Case-study/',
   plugins: [react()],
-})
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('index.html', projectRoot)),
+        cityEngine: fileURLToPath(new URL('city-engine/index.html', projectRoot)),
+      },
+    },
+  },
+});
